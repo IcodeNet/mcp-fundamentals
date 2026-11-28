@@ -1,39 +1,22 @@
-# Implementation handoff — 27 November 2026
+# Acceptance status
 
-Goal: replace the Epic Workshop engine with Icode in MCP Fundamentals without weakening or rewriting the original lessons, starter/solution TypeScript or assessment assertions. Keep both PRs unmerged unless explicitly authorised.
+Goal: host MCP Fundamentals in Icode's apps layout without weakening or rewriting the course's lessons, starter/solution TypeScript or assessment assertions. This branch stays unmerged unless the owner authorises a merge.
 
 ## Repositories
 
-- Engine: `IcodeNet/Icode-workshop`, branch `feat/mcp-course-compatibility`, PR https://github.com/IcodeNet/Icode-workshop/pull/4.
-- Engine pinned commit: `482f7fa6ce03b05c9b32eee19e3d07d55ca10ed0`; recorded in `icode/engine.json`.
-- Engine CI passed: https://github.com/IcodeNet/Icode-workshop/actions/runs/46007110939.
+- Engine: `IcodeNet/Icode-workshop`, pinned in `icode/engine.json`.
 - Course: `IcodeNet/mcp-fundamentals`, branch `feat/icode-workshop-host`, PR https://github.com/IcodeNet/mcp-fundamentals/pull/1.
-- Broader 44-capability audit is separate: https://github.com/IcodeNet/Icode-workshop/pull/3. This course acceptance does not close every audit gap.
 
-## Confirmed acceptance
+## Acceptance
 
-Course commit `718d7dbec2824e77f18b5b25a0a9fcfbd5d539dd` passed the full workflow:
-https://github.com/IcodeNet/mcp-fundamentals/actions/runs/46007612300
-Job `140534677696` completed successfully.
+The course workflow (`.github/workflows/validate.yml`) is the acceptance gate. On the branch head it covers setup, source-integrity checks, all 26 variant outcomes matching the baseline, 38 instructional documents, a learner failing-to-passing edit, reset/restore/progress, browser navigation through 13 steps, a real official Inspector connection, restart and owned-port cleanup, the lesson `src/index.ts` link opening the playground file, and "Reload file" picking up an external edit.
 
-This includes setup, original source-integrity checks, all 26 variant outcomes matching the verified original baseline, 38 instructional documents, learner failing-to-passing edit, reset/restore/progress, browser navigation through 13 steps, a real official Inspector connection, restart and owned-port cleanup.
+The baseline is commit `9a5336cc825ae7f502bad57dcd3c89eb362bfe9b`: 13 failing starters and 13 passing solutions. Exported evidence is in `icode/baseline-results.json` and `icode/baseline-evidence.json`; regenerate it only when the baseline changes.
 
-Original baseline is pinned to `9a5336cc825ae7f502bad57dcd3c89eb362bfe9b`: 13 failing starters and 13 passing solutions. Actual exported evidence is committed in `icode/baseline-results.json` and `icode/baseline-evidence.json`. Do not regenerate it unnecessarily.
+`icode/acceptance.mjs` also checks that the course lockfile holds no other workshop engine packages.
 
-## Final acceptance checks
+## Boundaries
 
-Two further checks were added in `4ac836c`; its browser check failed because no lesson is selected on first load. `eec9537` selects lesson 01 first and polls the editor after reload. That commit passed the full workflow:
-https://github.com/IcodeNet/mcp-fundamentals/actions/runs/46012472406
+Lesson video links are external and may require authorisation. General executable MDX, live tutor/Langfuse/Cosmos and an external assistant connection are out of scope. The learner's course MCP server is distinct from Icode's read-only assistant MCP.
 
-1. `icode/acceptance.mjs`: the course lockfile contains no Epic workshop engine packages.
-2. `icode/browser.mjs`: the lesson `src/index.ts` link opens the persistent playground file, an external edit appears after "Reload file", and the saved file is restored.
-
-## Status
-
-Acceptance is complete on the feature branches. Both PRs stay draft and unmerged until explicitly authorised. Any further change must keep the full workflow green and must not weaken original assertions.
-
-## Boundaries and tooling
-
-Original video links remain external and may require authorisation. General executable MDX, all Epic product features, live tutor/Langfuse/Cosmos and an external assistant connection are not claimed. The learner's course MCP server is distinct from Icode's read-only assistant MCP.
-
-Local tsx Unix IPC and system Chromium launch were blocked by the execution environment; GitHub CI is the successful real-course/browser environment. Connected GitHub tools can create trees/commits and update refs with an expected-head check. No force pushes. Fetch pushed commits before synchronising local history. Workspace maintenance can remove temporary files; all required source and baseline evidence are in GitHub.
+Any change keeps the full workflow green and keeps the course's assertions unchanged. No force pushes.

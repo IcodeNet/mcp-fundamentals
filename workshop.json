@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "format": "epic",
+  "format": "apps",
   "title": "MCP Fundamentals \u2014 Icode Workshop",
   "testScript": "test",
   "testArgs": [
